@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hisaab</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1f1a">
+<style>
+:root{--bg:#0b1f1a;--card:#123028;--card2:#0e2821;--line:#1e4438;--txt:#eef7f2;--dim:#9dc3b4;--gold:#d4b36a;--grn:#2ecc8f;--red:#ff6b6b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 90px}
+header{text-align:center;padding:18px 0 6px}
+header h1{font-size:26px;letter-spacing:1px;color:var(--gold)}
+header .sub{color:var(--dim);font-size:12px;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.hero{background:linear-gradient(160deg,#134034,#0d2b23);text-align:center;padding:20px 14px}
+.next{font-size:13px;color:var(--dim);letter-spacing:2px;text-transform:uppercase}
+.count{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.until{color:var(--dim);font-size:13px}
+.times{display:flex;justify-content:space-between;margin-top:14px}
+.t{flex:1;text-align:center;padding:6px 0;border-radius:10px}
+.t.now{background:rgba(46,204,143,.15);outline:1px solid var(--grn)}
+.t .n{font-size:11px;color:var(--dim)}
+.t .v{font-size:13px;font-weight:600;margin-top:2px}
+.t .st{font-size:9px;margin-top:2px;letter-spacing:.5px}
+.st.strict{color:var(--gold)}.st.gentle{color:var(--dim)}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row .l{font-size:14px}
+.row .l small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+.pill{font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:var(--card2);color:var(--dim)}
+.pill.strict{border-color:var(--gold);color:var(--gold)}
+.pill.gentle{border-color:var(--grn);color:var(--grn)}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0a1b16;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;background:none;border:none;color:var(--dim);font-size:11px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button.on{color:var(--gold)}
+.tabs .ic{font-size:18px}
+h2{font-size:15px;margin:4px 0 2px;color:var(--gold);font-weight:600}
+.week{display:flex;gap:4px;margin-top:8px}
+.day{flex:1;text-align:center}
+.day .d{font-size:10px;color:var(--dim)}
+.day .b{margin-top:4px;font-size:9px;letter-spacing:1px}
+.b.p{color:var(--grn)}.b.m{color:var(--red)}.b.n{color:#4a6b5e}
+.stat{display:flex;gap:10px;margin-top:4px}
+.stat div{flex:1;background:var(--card2);border-radius:12px;padding:10px;text-align:center}
+.stat .num{font-size:22px;font-weight:700;color:var(--gold)}
+.stat .lbl{font-size:10px;color:var(--dim);margin-top:2px}
+.logrow{display:flex;align-items:center;justify-content:space-between;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.logrow .tag{font-size:10px;padding:2px 8px;border-radius:10px}
+.tag.p{background:rgba(46,204,143,.15);color:var(--grn)}
+.tag.m{background:rgba(255,107,107,.15);color:var(--red)}
+.tag.e{background:rgba(212,179,106,.15);color:var(--gold)}
+.set-label{font-size:12px;color:var(--dim);margin:10px 0 4px;text-transform:uppercase;letter-spacing:1px}
+input[type=text],select{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px;width:100%;font-size:14px}
+.switch{position:relative;width:44px;height:26px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.sl{position:absolute;inset:0;background:#2a4a40;border-radius:26px;transition:.2s}
+.sl:before{content:"";position:absolute;height:20px;width:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+.sl{background:var(--grn)}
+.switch input:checked+.sl:before{transform:translateX(18px)}
+.btn{display:block;width:100%;background:var(--grn);color:#06251a;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:700;margin-top:12px;text-align:center;cursor:pointer}
+.btn.gold{background:var(--gold);color:#2b2005}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--dim);font-weight:500}
+.note{font-size:11px;color:var(--dim);line-height:1.5;margin-top:8px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#1a4a3c;border:1px solid var(--grn);color:var(--txt);padding:10px 16px;border-radius:12px;font-size:13px;z-index:60;opacity:0;transition:.3s;max-width:88%;text-align:center;pointer-events:none}
+#toast.show{opacity:1}
+#overlay{position:fixed;inset:0;background:rgba(4,14,11,.97);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#overlay.show{display:flex}
+#ov-name{font-size:15px;color:var(--dim);letter-spacing:3px;text-transform:uppercase}
+#ov-time{font-size:52px;font-weight:800;color:var(--gold);margin:8px 0}
+#ov-msg{color:var(--dim);font-size:14px;max-width:300px;line-height:1.5}
+#ov-btns{width:100%;max-width:320px;margin-top:26px}
+#ov-btns .btn{margin-top:10px}
+.wave{width:56px;height:56px;border-radius:50%;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:26px;animation:pulse 1s infinite;margin-bottom:14px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,179,106,.5)}70%{box-shadow:0 0 0 22px rgba(212,179,106,0)}100%{box-shadow:0 0 0 0 rgba(212,179,106,0)}}
+#prep-circle{width:120px;height:120px;border-radius:50%;border:4px solid var(--grn);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:18px auto}
+#prep-num{font-size:34px;font-weight:800}
+.hidden{display:none!important}
+.enable-sound{background:rgba(255,107,107,.12);border:1px solid var(--red);border-radius:12px;padding:10px 14px;font-size:12px;color:#ffb3b3;margin-top:10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>ḤISĀB</h1><div class="sub">the prayer alarm that won't stop</div></header>
+
+<div id="tab-today">
+  <div class="card hero">
+    <div class="next" id="next-name">—</div>
+    <div class="count" id="count">--:--</div>
+    <div class="until" id="until">until prayer</div>
+    <div class="times" id="times"></div>
+  </div>
+  <div id="sound-box"></div>
+  <div class="card">
+    <h2>Today</h2>
+    <div id="today-list"></div>
+    <div class="note" id="ee-note"></div>
+  </div>
+</div>
+
+<div id="tab-log" class="hidden">
+  <div class="card">
+    <h2>Your hisaab</h2>
+    <div class="stat">
+      <div><div class="num" id="st-streak">0</div><div class="lbl">day streak</div></div>
+      <div><div class="num" id="st-week">0/0</div><div class="lbl">this week</div></div>
+      <div><div class="num" id="st-total">0</div><div class="lbl">total prayers</div></div>
+    </div>
+    <div class="week" id="week"></div>
+  </div>
+  <div class="card"><h2>Recent days</h2><div id="log-list"></div></div>
+</div>
+
+<div id="tab-set" class="hidden">
+  <div class="card">
+    <h2>Location</h2>
+    <div class="row"><div class="l">City<small id="loc-label"></small></div><button class="pill" id="btn-loc">change</button></div>
+    <div class="set-label">Calculation method</div>
+    <select id="method"><option value="ISNA">ISNA (North America)</option><option value="MWL">Muslim World League</option><option value="EGYPT">Egyptian General Authority</option><option value="MAKKAH">Umm al-Qura, Makkah</option></select>
+    <div class="set-label">Time format</div>
+    <select id="h12"><option value="1">12-hour</option><option value="0">24-hour</option></select>
+  </div>
+  <div class="card">
+    <h2>Prayer alarms</h2>
+    <div id="prayer-set"></div>
+    <div class="note">Fajr is always a strict alarm. A strict alarm rings and keeps ringing until you check in. A gentle reminder chimes once.</div>
+  </div>
+  <div class="card">
+    <h2>Options</h2>
+    <div class="row"><div class="l">15-minute warning<small>heads-up before each alarm</small></div><label class="switch"><input type="checkbox" id="opt-warn"><span class="sl"></span></label></div>
+    <div class="row"><div class="l">Snooze length<small>minutes per snooze</small></div><select id="opt-snooze" style="width:80px"><option>5</option><option>10</option><option>15</option></select></div>
+    <div class="row"><div class="l">Mosque mode<small>remind before jama'ah</small></div><label class="switch"><input type="checkbox" id="opt-mosque"><span class="sl"></span></label></div>
+  </div>
+  <div class="card">
+    <h2>Keep it working</h2>
+    <div class="note">Add to Home Screen (Share → Add to Home Screen) so it opens full-screen like an app. Alarms ring while Hisaab is open or in the background of your browser. If your phone is locked with the screen off, iOS may silence web apps, so for Fajr keep the app open overnight or use your phone's own alarm as backup.</div>
+    <button class="btn ghost" id="btn-reset">Reset all data</button>
+  </div>
+</div>
+</div>
+
+<div class="tabs">
+  <button id="tb-today" class="on" onclick="go('today')"><span class="ic">🕌</span>Today</button>
+  <button id="tb-log" onclick="go('log')"><span class="ic">📖</span>Hisaab</button>
+  <button id="tb-set" onclick="go('set')"><span class="ic">⚙️</span>Settings</button>
+</div>
+
+<div id="toast"></div>
+
+<div id="overlay">
+  <div class="wave" id="ov-icon">📿</div>
+  <div id="ov-name">FAJR</div>
+  <div id="ov-time">--:--</div>
+  <div id="ov-msg">Get up. The alarm keeps ringing until you pray.</div>
+  <div id="ov-btns">
+    <button class="btn gold" id="ov-ready">Ready to pray</button>
+    <button class="btn ghost" id="ov-snooze">Snooze 5 min</button>
+    <button class="btn ghost" id="ov-exit">Emergency exit (1 per day)</button>
+  </div>
+  <div id="prep-view" class="hidden" style="margin-top:10px">
+    <div id="prep-circle"><div id="prep-num">0:30</div><div style="font-size:11px;color:var(--dim)" id="prep-lbl">making wudu</div></div>
+    <button class="btn" id="ov-check">I prayed — check in</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+var PRAYERS=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+var DEF_SET={lat:30.5083,lng:-97.6789,city:"Round Rock, TX",method:"ISNA",h12:1,warn:true,snooze:5,mosque:false,
+off:{Fajr:0,Dhuhr:0,Asr:0,Maghrib:0,Isha:0},
+mode:{Fajr:"strict",Dhuhr:"strict",Asr:"gentle",Maghrib:"gentle",Isha:"gentle"},
+jamah:{Fajr:"",Dhuhr:"",Asr:"",Maghrib:"",Isha:""}};
+var S=load("hisaab_set",DEF_SET),LOG=load("hisaab_log",{});
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v?Object.assign(JSON.parse(JSON.stringify(d)),v):JSON.parse(JSON.stringify(d));}catch(e){return JSON.parse(JSON.stringify(d));}}
+function save(){localStorage.setItem("hisaab_set",JSON.stringify(S));localStorage.setItem("hisaab_log",JSON.stringify(LOG));}
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+function dayLog(k){if(!LOG[k])LOG[k]={};return LOG[k];}
+function fmt(min){var h=Math.floor(min/60)%24,m=Math.round(min%60);if(m===60){h=(h+1)%24;m=0;}
+ if(S.h12){var ap=h<12?"AM":"PM";var hh=h%12;if(hh===0)hh=12;return hh+":"+(m<10?"0":"")+m+" "+ap;}
+ return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;}
+
+/* ---- prayer time math (PrayTimes-style) ---- */
+function dtr(a){return a*Math.PI/180}function rtd(a){return a*180/Math.PI}
+function sin(a){return Math.sin(dtr(a))}function cos(a){return Math.cos(dtr(a))}function tan(a){return Math.tan(dtr(a))}
+function arcsin(x){return rtd(Math.asin(x))}function arccos(x){return rtd(Math.acos(x))}
+function arctan(x){return rtd(Math.atan(x))}function arccot(x){return arctan(1/x)}function fix(a,b){a=a-b*Math.floor(a/b);return a<0?a+b:a}
+function jd(y,m,d){if(m<=2){y-=1;m+=12;}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;}
+function sunPos(j){var D=j-2451545.0;var g=fix(357.529+0.98560028*D,360);var q=fix(280.459+0.98564736*D,360);
+ var L=fix(q+1.915*sin(g)+0.020*sin(2*g),360);var e=23.439-0.00000036*D;
+ var RA=fix(rtd(Math.atan2(cos(e)*sin(L),cos(L)))/15,24);var decl=arcsin(sin(e)*sin(L));var eqt=q/15-RA;if(eqt>12)eqt-=24;return{decl:decl,eqt:eqt};}
+function angles(){return{fajr:{ISNA:15,MWL:18,EGYPT:19.5,MAKKAH:18.5}[S.method],isha:{ISNA:15,MWL:17,EGYPT:17.5,MAKKAH:90}[S.method]}}
+function timesFor(y,m,d){var j=jd(y,m+1,d)-0.5-lng()/360;var sp=sunPos(j);var D=sp.decl,eqt=sp.eqt;var A=angles();
+ var tz=-new Date(y,m,d).getTimezoneOffset()/60;var mid=fix(12-eqt,24);
+ function sat(ang){var x=(-sin(ang)-sin(D)*sin(S.lat))/(cos(D)*cos(S.lat));if(x>1||x<-1)return null;return arccos(x)/15;}
+ function sunTime(ang,ccw){var t0=sat(ang);if(t0===null)return null;return mid+(ccw?-t0:t0);}
+ function asr(){var ang=-arccot(1+tan(Math.abs(S.lat-D)));var t0=sat(ang);return t0===null?null:mid+t0;}
+ var fajr=sunTime(A.fajr,true),sunrise=sunTime(0.833,true),dhuhr=mid,asr=asr(),maghrib=sunTime(0.833,false),isha=sunTime(A.isha,false);
+ function adj(t){return t===null?null:t+tz-lng()/15;}
+ return{Fajr:adj(fajr),Sunrise:adj(sunrise),Dhuhr:adj(dhuhr),Asr:adj(asr),Maghrib:adj(maghrib),Isha:adj(isha)};}
+function lng(){return S.lng}
+function timesToday(){var n=new Date();var t=timesFor(n.getFullYear(),n.getMonth(),n.getDate());PRAYERS.forEach(function(p){t[p]+=S.off[p]/60;});return t;}
+function timesTomorrow(){var n=new Date();n.setDate(n.getDate()+1);var t=timesFor(n.getFullYear(),n.getMonth(),n.getDate());t.Fajr+=S.off.Fajr/60;return t;}
+function nowMin(){var d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60+d.getMilliseconds()/60000;}
+function strict(p){return S.mode[p]==="strict";}
+
+/* ---- audio ---- */
+var AC=null,alarmTimer=null,vibTimer=null,audioReady=false;
+function ensureAudio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+ if(AC&&AC.state==="suspended")AC.resume();audioReady=AC&&AC.state==="running";showSoundBox();}
+function tone(f,t0,dur,gain){var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(gain,t0+.02);g.gain.setValueAtTime(gain,t0+dur-.06);g.gain.linearRampToValueAtTime(0,t0+dur);
+ o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+dur+.02);}
+function chime(){if(!AC)return;var t=AC.currentTime;tone(660,t,.25,.25);tone(880,t+.22,.35,.22);}
+function alarmBurst(){if(!AC)return;var t=AC.currentTime;[523,659,784,659,523,784].forEach(function(f,i){tone(f,t+i*.28,.24,.3);});}
+function startAlarm(){ensureAudio();if(alarmTimer)return;alarmBurst();alarmTimer=setInterval(alarmBurst,1900);
+ if(navigator.vibrate)vibTimer=setInterval(function(){navigator.vibrate([600,300,600,300,900]);},3200);}
+function stopAlarm(){if(alarmTimer){clearInterval(alarmTimer);alarmTimer=null;}if(vibTimer){clearInterval(vibTimer);vibTimer=null;}}
+
+/* ---- alarm engine ---- */
+var firing=null,snoozeUntil=0,prepEnd=0,warned={};
+function todaysEvents(){var t=timesToday(),ev=[];
+ PRAYERS.forEach(function(p){var m=t[p]*60;
+  if(S.warn&&!warned[todayKey()+p])ev.push({type:"warn",p:p,at:m-15});
+  if(S.mosque&&S.jamah[p]){var parts=S.jamah[p].split(":"),jm=+parts[0]*60+ +parts[1];
+   if(S.warn&&!warned[todayKey()+"J"+p])ev.push({type:"warn",p:p+" jama'ah",at:jm-15});}
+  ev.push({type:"alarm",p:p,at:m,mode:S.mode[p]});});
+ var tm=timesTomorrow();ev.push({type:"alarm",p:"Fajr",at:tm.Fajr*60+1440,mode:"strict"});
+ return ev.sort(function(a,b){return a.at-b.at});}
+function tick(){var n=nowMin(),t=timesToday(),key=todayKey(),dl=dayLog(key);
+ var next=null;todaysEvents().forEach(function(e){if(e.at>n&&(!firing||e.p!==firing.p||e.at!==firing.at)){if(!next||e.at<next.at)next=e;}});
+ if(next){var diff=next.at-n;var nm=next.p.indexOf(" jama'ah")>-1?next.p:next.p;
+  document.getElementById("next-name").textContent="NEXT · "+nm.toUpperCase();
+  var hh=Math.floor(diff/60),mm=Math.floor(diff%60),ss=Math.floor((diff*60)%60);
+  document.getElementById("count").textContent=(hh>0?hh+":":"")+(mm<10&&hh>0?"0":"")+mm+":"+(ss<10?"0":"")+ss;
+  document.getElementById("until").textContent="until "+nm.toLowerCase();}
+ PRAYERS.forEach(function(p){var st=dl[p]||"pending";renderRow(p,t[p],st);});
+ /* firing */
+ var ev=todaysEvents().find(function(e){return e.type==="alarm"&&e.at<=n&&e.at>n-90&&!(dl[e.p]&&dl[e.p]!=="pending")&&!(e.p==="Fajr"&&e.at>1440&&n<720);});
+ if(ev&&!firing&&n>=snoozeUntil&&prepEnd===0){
+  if(ev.mode==="strict"){firing=ev;showOverlay(ev);}
+  else if(!firedToast[key+ev.p]){firedToast[key+ev.p]=1;toast("It's time for "+ev.p+" 🕌");chime();mark(ev.p,"gentle");}}
+ if(prepEnd>0&&n>=prepEnd){prepEnd=0;document.getElementById("ov-msg").textContent="Wudu done? Get on the mat.";prepCount();}
+ /* warnings */
+ todaysEvents().forEach(function(e){if(e.type==="warn"&&e.at<=n&&!warned[key+e.p]){warned[key+e.p]=1;toast("⏰ 15 min until "+e.p);chime();save();}});
+ prepCount();}
+function prepCount(){if(prepEnd>0){var left=Math.max(0,Math.ceil((prepEnd-nowMin())*60));
+ document.getElementById("prep-num").textContent=Math.floor(left/60)+":"+(left%60<10?"0":"")+left%60;}}
+var firedToast={};
+function mark(p,state){var dl=dayLog(todayKey());dl[p]=state;save();renderAll();}
+function showOverlay(ev){var ov=document.getElementById("overlay");ov.classList.add("show");
+ document.getElementById("ov-name").textContent=ev.p.toUpperCase();
+ document.getElementById("ov-time").textContent=fmt(ev.at);
+ document.getElementById("ov-msg").textContent="Get up. The alarm keeps ringing until you pray.";
+ document.getElementById("ov-btns").classList.remove("hidden");document.getElementById("prep-view").classList.add("hidden");
+ document.getElementById("ov-exit").classList.remove("hidden");
+ document.getElementById("ov-exit").textContent="Emergency exit (1 left today)";
+ document.getElementById("ov-icon").className="wave";
+ document.getElementById("ov-icon").textContent="📿";
+ startAlarm();if("vibrate"in navigator)navigator.vibrate([800,400,800]);
+ try{document.title="⏰ "+ev.p+" — Hisaab";}catch(e){}}
+function hideOverlay(){document.getElementById("overlay").classList.remove("show");stopAlarm();firing=null;document.title="Hisaab";prepEnd=0;}
+document.getElementById("ov-ready").onclick=function(){ensureAudio();
+ document.getElementById("ov-btns").classList.add("hidden");
+ document.getElementById("prep-view").classList.remove("hidden");
+ document.getElementById("prep-lbl").textContent="making wudu";
+ document.getElementById("ov-msg").textContent="Take your time. The alarm is paused.";
+ stopAlarm();prepEnd=nowMin()+7/60;};
+document.getElementById("ov-snooze").onclick=function(){snoozeUntil=nowMin()+(+S.snooze)/60;hideOverlay();
+ toast("Snoozed "+S.snooze+" min. It's coming back.");};
+document.getElementById("ov-exit").onclick=function(){if(!firing)return;var dl=dayLog(todayKey());
+ var used=PRAYERS.filter(function(p){return dl[p]==="exit";}).length;
+ if(used>=1){toast("Emergency exit already used today");return;}
+ mark(firing.p,"exit");hideOverlay();toast(firing.p+" marked with emergency exit");};
+document.getElementById("ov-check").onclick=function(){if(!firing)return;mark(firing.p,"prayed");hideOverlay();toast(firing.p+" ✓ in your hisaab");};
+
+/* ---- render ---- */
+function renderRow(p,time,st){var el=document.getElementById("row-"+p);if(!el)return;
+ el.querySelector(".v").textContent=fmt(time);
+ var tag=el.querySelector(".st");tag.textContent=strict(p)?"STRICT":"GENTLE";tag.className="st "+(strict(p)?"strict":"gentle");
+ var markEl=el.querySelector(".mk");
+ if(st==="prayed"){markEl.textContent="✓ prayed";markEl.className="mk";markEl.style.color="var(--grn)";}
+ else if(st==="exit"){markEl.textContent="exit";markEl.style.color="var(--gold)";}
+ else if(st==="gentle"){markEl.textContent="notified";markEl.style.color="var(--dim)";}
+ else{markEl.textContent="—";markEl.style.color="var(--dim)";}}
+function buildTimes(){var box=document.getElementById("times");box.innerHTML="";
+ PRAYERS.forEach(function(p){var d=document.createElement("div");d.className="t";d.id="tt-"+p;
+  d.innerHTML='<div class="n">'+p+'</div><div class="v">--:--</div><div class="st"></div>';box.appendChild(d);});
+ var sun=document.createElement("div");sun.className="t";sun.id="tt-Sunrise";
+ sun.innerHTML='<div class="n">Sunrise</div><div class="v">--:--</div><div class="st"></div>';box.appendChild(sun);}
+function buildTodayList(){var box=document.getElementById("today-list");box.innerHTML="";
+ PRAYERS.forEach(function(p){var r=document.createElement("div");r.className="row";r.id="row-"+p;
+  r.innerHTML='<div class="l">'+p+'<small class="tm"></small></div><div style="display:flex;align-items:center;gap:8px"><span class="st pill"></span><span class="mk" style="font-size:12px">—</span></div>';
+  box.appendChild(r);});}
+function renderAll(){var t=timesToday(),dl=dayLog(todayKey());
+ PRAYERS.forEach(function(p){renderRow(p,t[p],dl[p]||"pending");
+  var tt=document.getElementById("tt-"+p);tt.querySelector(".v").textContent=fmt(t[p]);
+  var tag=tt.querySelector(".st");if(tag){tag.textContent=strict(p)?"STRICT":"GENTLE";tag.className="st "+(strict(p)?"strict":"gentle");}
+  var n=nowMin();if(t[p]*60<=n&&(p==="Fajr"||t[PRAYERS[PRAYERS.indexOf(p)+1]]*60>n||p==="Isha"))tt.className="t now";else tt.className="t";});
+ var tt=document.getElementById("tt-Sunrise");tt.querySelector(".v").textContent=fmt(t.Sunrise);tt.className="t";
+ var used=PRAYERS.filter(function(p){return dl[p]==="exit";}).length;
+ document.getElementById("ee-note").textContent=used?"Emergency exit used today.":"1 emergency exit available today.";
+ var done=PRAYERS.filter(function(p){return dl[p]==="prayed";}).length;
+ document.querySelector('#tab-log .num');renderStats();}
+function streak(){var s=0,d=new Date();
+ for(;;){var k=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+  var dl=LOG[k];var good=dl&&PRAYERS.every(function(p){return dl[p]==="prayed"||dl[p]==="exit";});
+  if(good)s++;else{if(k===todayKey())s=0;break;}d.setDate(d.getDate()-1);}return s;}
+function renderStats(){var s=streak();document.getElementById("st-streak").textContent=s;
+ var done=0;PRAYERS.forEach(function(p){if(dayLog(todayKey())[p]==="prayed")done++;});
+ document.getElementById("st-week").textContent=done+"/5";
+ var total=0;Object.keys(LOG).forEach(function(k){PRAYERS.forEach(function(p){if(LOG[k][p]==="prayed")total++;});});
+ document.getElementById("st-total").textContent=total;
+ var w=document.getElementById("week");w.innerHTML="";
+ for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);
+  var k=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);var dl=LOG[k]||{};
+  var marks=PRAYERS.map(function(p){return dl[p]==="prayed"?"●":(dl[p]==="exit"?"◐":"○");}).join("");
+  var day=document.createElement("div");day.className="day";
+  day.innerHTML='<div class="d">'+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]+'</div><div class="b '+(marks.indexOf("●")>-1?"p":"n")+'">'+marks+"</div>";w.appendChild(day);}
+ var ll=document.getElementById("log-list");ll.innerHTML="";
+ var days=Object.keys(LOG).sort().reverse().slice(0,10);
+ if(!days.length)ll.innerHTML='<div class="note">Nothing logged yet. Your first check-in starts the count.</div>';
+ days.forEach(function(k){var dl=LOG[k];var marks=PRAYERS.map(function(p){return dl[p]==="prayed"?"●":(dl[p]==="exit"?"◐":"○");}).join(" ");
+  var r=document.createElement("div");r.className="logrow";
+  r.innerHTML="<div>"+k+"</div><div>"+marks+"</div>";ll.appendChild(r);});}
+function go(tab){["today","log","set"].forEach(function(t){document.getElementById("tab-"+t).classList.toggle("hidden",t!==tab);
+ document.getElementById("tb-"+t).classList.toggle("on",t===tab);});window.scrollTo(0,0);}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},4000);}
+function showSoundBox(){var box=document.getElementById("sound-box");
+ if(audioReady){box.innerHTML="";return;}
+ box.innerHTML='<div class="card" style="border-color:var(--gold)"><div class="note" style="color:var(--gold)">Tap once to turn alarms on (browsers need a tap before playing sound).</div><button class="btn gold" id="btn-sound">Turn alarm sound on</button></div>';
+ document.getElementById("btn-sound").onclick=ensureAudio;}
+
+/* ---- settings UI ---- */
+function buildPrayerSet(){var box=document.getElementById("prayer-set");box.innerHTML="";
+ PRAYERS.forEach(function(p){
+  var r=document.createElement("div");r.className="row";
+  var isFajr=p==="Fajr";
+  var modePill=strict(p)?'<span class="pill strict">strict alarm</span>':'<span class="pill gentle">gentle</span>';
+  r.innerHTML='<div class="l">'+p+'<small>offset '+S.off[p]+' min · jama\u02bfah '+(S.jamah[p]||"not set")+'</small></div>'+
+   '<div style="display:flex;gap:6px;align-items:center">'+modePill+'<button class="pill" data-act="mode" data-p="'+p+'">'+(isFajr?"":"toggle")+'</button><button class="pill" data-act="edit" data-p="'+p+'">edit</button></div>';
+  if(isFajr){r.querySelector('[data-act=mode]').style.display="none";}
+  box.appendChild(r);});
+ box.onclick=function(e){var b=e.target.closest("button");if(!b)return;var p=b.dataset.p;
+  if(b.dataset.act==="mode"){S.mode[p]=strict(p)?"gentle":"strict";save();buildPrayerSet();renderAll();}
+  if(b.dataset.act==="edit"){editPrayer(p);}};}
+function editPrayer(p){var off=prompt("Offset minutes for "+p+" (e.g. 5 later, -3 earlier)",S.off[p]);if(off===null)return;
+ S.off[p]=parseInt(off)||0;
+ if(S.mosque||S.jamah[p]||true){var j=prompt("Jama'ah time for "+p+" (24h HH:MM, leave empty to skip)",S.jamah[p]);if(j!==null)S.jamah[p]=j.trim();}
+ save();buildPrayerSet();renderAll();}
+document.getElementById("method").onchange=function(){S.method=this.value;save();renderAll();};
+document.getElementById("h12").onchange=function(){S.h12=+this.value;save();renderAll();};
+document.getElementById("opt-warn").onchange=function(){S.warn=this.checked;save();warned={};};
+document.getElementById("opt-snooze").onchange=function(){S.snooze=+this.value;save();};
+document.getElementById("opt-mosque").onchange=function(){S.mosque=this.checked;save();};
+document.getElementById("btn-loc").onclick=function(){
+ if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){
+  S.lat=pos.coords.latitude;S.lng=pos.coords.longitude;S.city="Your location";save();renderAll();toast("Location set");},
+ function(){toast("Couldn't get location — type your city's coordinates in Settings note");},{timeout:8000});}
+ else toast("No location on this device");};
+document.getElementById("btn-reset").onclick=function(){if(confirm("Delete all prayers logged and reset settings?")){localStorage.clear();location.reload();}};
+
+/* ---- boot ---- */
+buildTimes();buildTodayList();buildPrayerSet();
+document.getElementById("method").value=S.method;document.getElementById("h12").value=S.h12;
+document.getElementById("opt-warn").checked=S.warn;document.getElementById("opt-snooze").value=S.snooze;
+document.getElementById("opt-mosque").checked=S.mosque;
+document.getElementById("loc-label").textContent=S.city+" ("+S.lat.toFixed(2)+", "+S.lng.toFixed(2)+")";
+renderAll();setInterval(tick,1000);tick();
+if("serviceWorker"in navigator){try{navigator.serviceWorker.register("sw.js");}catch(e){}}
+document.addEventListener("visibilitychange",function(){if(!document.hidden){ensureAudio();tick();}});
+</script>
+</body>
+</html>
